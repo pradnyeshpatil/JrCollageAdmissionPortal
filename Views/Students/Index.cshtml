@@ -1,0 +1,37 @@
+@model IEnumerable<JuniorCollegeAdmissionSystem.Models.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Students</h2>
+    <a class="btn btn-primary" asp-action="Create">Add Student</a>
+</div>
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Category</th>
+            <th>10th %</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.FullName</td>
+            <td>@s.Email</td>
+            <td>@s.Mobile</td>
+            <td>@s.Category</td>
+            <td>@s.TenthPercentage</td>
+            <td>@s.YearOfPassing</td>
+            <td>
+                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@s.Id">Edit</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

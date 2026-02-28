@@ -1,0 +1,53 @@
+@model IEnumerable<JuniorCollegeAdmissionSystem.Models.Application>
+@using JuniorCollegeAdmissionSystem.Enums
+@{
+    ViewData["Title"] = "Applications";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Applications</h2>
+    <a class="btn btn-primary" asp-action="Create">New Application</a>
+</div>
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Status</th>
+            <th>Applied At</th>
+            <th>Approved At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Student?.FullName</td>
+            <td>@a.Course?.Name</td>
+            <td>
+                @if (a.Status == ApplicationStatus.Pending)
+                {
+                    <span class="badge bg-warning text-dark">Pending</span>
+                }
+                else if (a.Status == ApplicationStatus.Approved)
+                {
+                    <span class="badge bg-success">Approved</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Rejected</span>
+                }
+            </td>
+            <td>@a.AppliedAt.ToString("yyyy-MM-dd")</td>
+            <td>@(a.ApprovedAt?.ToString("yyyy-MM-dd") ?? "-")</td>
+            <td>
+                @if (a.Status == ApplicationStatus.Pending && User.IsInRole("Admin"))
+                {
+                    <a class="btn btn-sm btn-success" asp-action="Approve" asp-route-id="@a.Id">Approve</a>
+                    <a class="btn btn-sm btn-danger" asp-action="Reject" asp-route-id="@a.Id">Reject</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,35 @@
+@model JuniorCollegeAdmissionSystem.Models.Course
+@{
+    ViewData["Title"] = "Edit Course";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Edit" method="post" class="row g-3">
+    <input type="hidden" asp-for="Id" />
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="AcademicYear" class="form-label"></label>
+        <input asp-for="AcademicYear" class="form-control" />
+        <span asp-validation-for="AcademicYear" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="TotalSeats" class="form-label"></label>
+        <input asp-for="TotalSeats" class="form-control" />
+        <span asp-validation-for="TotalSeats" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CutoffPercentage" class="form-label"></label>
+        <input asp-for="CutoffPercentage" class="form-control" />
+        <span asp-validation-for="CutoffPercentage" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

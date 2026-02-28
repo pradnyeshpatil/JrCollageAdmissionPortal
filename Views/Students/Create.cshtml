@@ -1,0 +1,79 @@
+@model JuniorCollegeAdmissionSystem.Models.Student
+@{
+    ViewData["Title"] = "Add Student";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FatherName" class="form-label"></label>
+        <input asp-for="FatherName" class="form-control" />
+        <span asp-validation-for="FatherName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="MotherName" class="form-label"></label>
+        <input asp-for="MotherName" class="form-control" />
+        <span asp-validation-for="MotherName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateOfBirth" class="form-label"></label>
+        <input asp-for="DateOfBirth" class="form-control" type="date" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Gender" class="form-label"></label>
+        <input asp-for="Gender" class="form-control" />
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Mobile" class="form-label"></label>
+        <input asp-for="Mobile" class="form-control" />
+        <span asp-validation-for="Mobile" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Address" class="form-label"></label>
+        <input asp-for="Address" class="form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Category" class="form-label"></label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="TenthPercentage" class="form-label"></label>
+        <input asp-for="TenthPercentage" class="form-control" />
+        <span asp-validation-for="TenthPercentage" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Board" class="form-label"></label>
+        <input asp-for="Board" class="form-control" />
+        <span asp-validation-for="Board" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="SchoolName" class="form-label"></label>
+        <input asp-for="SchoolName" class="form-control" />
+        <span asp-validation-for="SchoolName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="YearOfPassing" class="form-label"></label>
+        <input asp-for="YearOfPassing" class="form-control" />
+        <span asp-validation-for="YearOfPassing" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

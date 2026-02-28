@@ -1,0 +1,27 @@
+@model JuniorCollegeAdmissionSystem.Models.Course
+@{
+    ViewData["Title"] = "Delete Course";
+}
+<h2>@ViewData["Title"]</h2>
+<div class="alert alert-warning">
+    <strong>Are you sure you want to delete this course?</strong>
+</div>
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        <dt class="col-sm-3">Academic Year</dt>
+        <dd class="col-sm-9">@Model.AcademicYear</dd>
+        <dt class="col-sm-3">Total Seats</dt>
+        <dd class="col-sm-9">@Model.TotalSeats</dd>
+        <dt class="col-sm-3">Available Seats</dt>
+        <dd class="col-sm-9">@Model.AvailableSeats</dd>
+        <dt class="col-sm-3">Cutoff %</dt>
+        <dd class="col-sm-9">@Model.CutoffPercentage</dd>
+    </dl>
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

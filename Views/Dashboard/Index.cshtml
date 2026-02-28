@@ -1,0 +1,73 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var seatsFilled = ViewBag.SeatsFilled as IEnumerable<dynamic>;
+}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Students</h5>
+                    <p class="card-text display-6">@ViewBag.TotalStudents</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Applications</h5>
+                    <p class="card-text display-6">@ViewBag.TotalApplications</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Approved Applications</h5>
+                    <p class="card-text display-6">@ViewBag.ApprovedApplications</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Applications</h5>
+                    <p class="card-text display-6">@ViewBag.PendingApplications</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    Seats Filled Per Course
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Seats Filled</th>
+                                <th>Total Seats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @if (seatsFilled != null)
+                        {
+                            foreach (var c in seatsFilled)
+                            {
+                                <tr>
+                                    <td>@c.Name</td>
+                                    <td>@c.Filled</td>
+                                    <td>@c.TotalSeats</td>
+                                </tr>
+                            }
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
